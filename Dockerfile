@@ -39,7 +39,7 @@ ARG HADOLINT_VERSION=v2.16.1
 ARG GH_TOKEN_VERSION=v2.0.10
 
 # renovate: datasource=github-releases depName=giantswarm/gitsemver
-ARG GITSEMVER_VERSION=v3.1.5
+ARG GITSEMVER_VERSION=v3.1.6
 
 # renovate: datasource=github-releases depName=anchore/syft
 ARG SYFT_VERSION=v1.46.0
