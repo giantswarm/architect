@@ -5,7 +5,7 @@ FROM gsoci.azurecr.io/giantswarm/app-build-suite:2.6.0 AS abs
 FROM gsoci.azurecr.io/giantswarm/golang:1.27.4-alpine3.23 AS golang
 
 # Build Image
-FROM gsoci.azurecr.io/giantswarm/alpine:3.25.0
+FROM gsoci.azurecr.io/giantswarm/alpine:3.25.1
 
 # Copy go from golang image.
 COPY --from=golang /usr/local/go /usr/local/go
@@ -30,7 +30,7 @@ ARG KUBEBUILDER_VERSION=4.16.0
 ARG NANCY_VERSION=v2.1.1
 
 # renovate: datasource=github-releases depName=sigstore/cosign
-ARG COSIGN_VERSION=v3.1.6
+ARG COSIGN_VERSION=v3.1.7
 
 # renovate: datasource=github-releases depName=hadolint/hadolint
 ARG HADOLINT_VERSION=v2.16.1
@@ -39,7 +39,7 @@ ARG HADOLINT_VERSION=v2.16.1
 ARG GH_TOKEN_VERSION=v2.0.10
 
 # renovate: datasource=github-releases depName=giantswarm/gitsemver
-ARG GITSEMVER_VERSION=v3.1.5
+ARG GITSEMVER_VERSION=v3.1.6
 
 # renovate: datasource=github-releases depName=anchore/syft
 ARG SYFT_VERSION=v1.46.0
@@ -62,7 +62,7 @@ ARG CT_YAMALE_VER=6.1.0
 ARG CT_YAMLLINT_VER=1.38.0
 
 # renovate: datasource=github-releases depName=golangci/golangci-lint
-ARG GOLANGCI_LINT_VERSION=v2.15.0
+ARG GOLANGCI_LINT_VERSION=v2.16.0
 
 RUN apk add --no-cache --no-scripts \
     bash \
