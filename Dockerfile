@@ -33,7 +33,7 @@ ARG NANCY_VERSION=v2.1.1
 ARG COSIGN_VERSION=v3.1.7
 
 # renovate: datasource=github-releases depName=hadolint/hadolint
-ARG HADOLINT_VERSION=v2.16.1
+ARG HADOLINT_VERSION=v2.17.0
 
 # renovate: datasource=github-releases depName=Link-/gh-token
 ARG GH_TOKEN_VERSION=v2.0.10
