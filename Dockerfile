@@ -1,6 +1,6 @@
 FROM gsoci.azurecr.io/giantswarm/helm-chart-testing:v3.15.0 AS ct
 
-FROM gsoci.azurecr.io/giantswarm/app-build-suite:2.6.0 AS abs
+FROM gsoci.azurecr.io/giantswarm/app-build-suite:2.7.0 AS abs
 
 FROM gsoci.azurecr.io/giantswarm/golang:1.27.4-alpine3.23 AS golang
 
@@ -30,10 +30,10 @@ ARG KUBEBUILDER_VERSION=4.16.0
 ARG NANCY_VERSION=v2.1.1
 
 # renovate: datasource=github-releases depName=sigstore/cosign
-ARG COSIGN_VERSION=v3.1.6
+ARG COSIGN_VERSION=v3.1.7
 
 # renovate: datasource=github-releases depName=hadolint/hadolint
-ARG HADOLINT_VERSION=v2.16.1
+ARG HADOLINT_VERSION=v2.17.0
 
 # renovate: datasource=github-releases depName=Link-/gh-token
 ARG GH_TOKEN_VERSION=v2.0.10
@@ -45,7 +45,7 @@ ARG GITSEMVER_VERSION=v3.1.6
 ARG SYFT_VERSION=v1.58.0
 
 # renovate: datasource=github-releases depName=oras-project/oras
-ARG ORAS_VERSION=v1.4.0
+ARG ORAS_VERSION=v1.5.0
 
 # The `kubeconform` tool is used only when Helm Chart is build and published
 # with the `architect` executor, which for majority of the project is not the
