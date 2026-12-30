@@ -140,8 +140,6 @@ RUN mkdir ~/.ssh && \
 
 # Allow installing python modules in the global context.
 # See https://peps.python.org/pep-0668/
-RUN rm -f /usr/lib/python3.11/EXTERNALLY-MANAGED
-
 RUN pip install --break-system-packages --root-user-action=ignore yamllint==${CT_YAMLLINT_VER} yamale==${CT_YAMALE_VER}
 
 ADD ./architect-linux-${TARGETARCH} /usr/bin/architect
