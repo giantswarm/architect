@@ -39,7 +39,7 @@ ARG HADOLINT_VERSION=v2.20.0
 ARG GH_TOKEN_VERSION=v2.0.10
 
 # renovate: datasource=github-releases depName=giantswarm/gitsemver
-ARG GITSEMVER_VERSION=v3.1.6
+ARG GITSEMVER_VERSION=v3.1.9
 
 # renovate: datasource=github-releases depName=anchore/syft
 ARG SYFT_VERSION=v1.58.0
@@ -78,21 +78,22 @@ RUN apk add --no-cache --no-scripts \
     wget \
     yq
 
-SHELL ["/bin/bash", "-xc"]
+# pipefail makes a failed download fail the build when it is piped into tar or sh.
+SHELL ["/bin/bash", "-o", "pipefail", "-xc"]
 
 # Install Helm
-RUN curl -sSL https://get.helm.sh/helm-${HELM_VERSION}-linux-${TARGETARCH}.tar.gz | \
+RUN curl -sSfL https://get.helm.sh/helm-${HELM_VERSION}-linux-${TARGETARCH}.tar.gz | \
     tar -C /usr/bin --strip-components 1 -xvzf - linux-${TARGETARCH}/helm
 
 # Install kubebuilder
 RUN curl -sSfL -o /usr/local/kubebuilder https://github.com/kubernetes-sigs/kubebuilder/releases/download/v${KUBEBUILDER_VERSION}/kubebuilder_linux_${TARGETARCH}
 
 # Install nancy
-RUN curl -sSL -o /usr/bin/nancy https://github.com/sonatype-nexus-community/nancy/releases/download/${NANCY_VERSION}/nancy-${NANCY_VERSION}-linux-${TARGETARCH} && \
+RUN curl -sSfL -o /usr/bin/nancy https://github.com/sonatype-nexus-community/nancy/releases/download/${NANCY_VERSION}/nancy-${NANCY_VERSION}-linux-${TARGETARCH} && \
     chmod +x /usr/bin/nancy
 
 # Install cosign (used by architect-orb for keyless image/chart/binary signing).
-RUN curl -sSL -o /usr/bin/cosign https://github.com/sigstore/cosign/releases/download/${COSIGN_VERSION}/cosign-linux-${TARGETARCH} && \
+RUN curl -sSfL -o /usr/bin/cosign https://github.com/sigstore/cosign/releases/download/${COSIGN_VERSION}/cosign-linux-${TARGETARCH} && \
     chmod +x /usr/bin/cosign
 
 # Install golanci-lint (for running go-sec)
@@ -106,29 +107,29 @@ RUN case "${TARGETARCH}" in \
     arm64) hadolint_arch=arm64 ;; \
     *) echo "Unsupported TARGETARCH=${TARGETARCH} for hadolint"; exit 1 ;; \
     esac && \
-    curl -sSL -o /usr/bin/hadolint "https://github.com/hadolint/hadolint/releases/download/${HADOLINT_VERSION}/hadolint-Linux-${hadolint_arch}" && \
+    curl -sSfL -o /usr/bin/hadolint "https://github.com/hadolint/hadolint/releases/download/${HADOLINT_VERSION}/hadolint-Linux-${hadolint_arch}" && \
     chmod +x /usr/bin/hadolint
 
 # Install kubeconform from the upstream pre-built release tarball.
-RUN curl -sSL "https://github.com/yannh/kubeconform/releases/download/${KUBECONFORM_VERSION}/kubeconform-linux-${TARGETARCH}.tar.gz" | \
+RUN curl -sSfL "https://github.com/yannh/kubeconform/releases/download/${KUBECONFORM_VERSION}/kubeconform-linux-${TARGETARCH}.tar.gz" | \
     tar -C /usr/bin -xzf - kubeconform
 
 # Install gh-token that can generate temporary tokens to authenticate towards Github and use it to access the API
 RUN wget --no-verbose https://github.com/Link-/gh-token/releases/download/${GH_TOKEN_VERSION}/linux-${TARGETARCH} -O /usr/bin/gh-token && chmod 700 /usr/bin/gh-token
 
 # Install gitsemver CLI for use in CI scripts running inside the container.
-RUN curl -sSL -o /usr/bin/gitsemver "https://github.com/giantswarm/gitsemver/releases/download/${GITSEMVER_VERSION}/gitsemver-linux-${TARGETARCH}" && \
+RUN curl -sSfL -o /usr/bin/gitsemver "https://github.com/giantswarm/gitsemver/releases/download/${GITSEMVER_VERSION}/gitsemver-linux-${TARGETARCH}" && \
     chmod 755 /usr/bin/gitsemver
 
 # Install syft (SBOM generator). Upstream release tarballs use the version
 # without the leading `v` in the asset filename, while the download path uses
 # the `v`-prefixed tag.
-RUN curl -sSL "https://github.com/anchore/syft/releases/download/${SYFT_VERSION}/syft_${SYFT_VERSION#v}_linux_${TARGETARCH}.tar.gz" | \
+RUN curl -sSfL "https://github.com/anchore/syft/releases/download/${SYFT_VERSION}/syft_${SYFT_VERSION#v}_linux_${TARGETARCH}.tar.gz" | \
     tar -C /usr/bin -xzf - syft
 
 # Install oras (OCI registry client). Like syft, the asset filename uses the
 # version without the leading `v` while the download path uses the tag.
-RUN curl -sSL "https://github.com/oras-project/oras/releases/download/${ORAS_VERSION}/oras_${ORAS_VERSION#v}_linux_${TARGETARCH}.tar.gz" | \
+RUN curl -sSfL "https://github.com/oras-project/oras/releases/download/${ORAS_VERSION}/oras_${ORAS_VERSION#v}_linux_${TARGETARCH}.tar.gz" | \
     tar -C /usr/bin -xzf - oras
 
 # Setup ssh config for github.com
