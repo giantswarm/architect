@@ -24,7 +24,7 @@ ARG TARGETARCH
 ARG HELM_VERSION=v3.22.2
 
 # renovate: datasource=github-releases depName=kubernetes-sigs/kubebuilder
-ARG KUBEBUILDER_VERSION=4.16.0
+ARG KUBEBUILDER_VERSION=4.17.0
 
 # renovate: datasource=github-releases depName=sonatype-nexus-community/nancy
 ARG NANCY_VERSION=v2.1.1
